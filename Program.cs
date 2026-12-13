@@ -57,16 +57,34 @@
                  1) Updates the shipment weight.
                  2) Updates the shipment weight after adding the extra packing weight.
             */
-            Console.WriteLine("--- Question 3: Shipment (virtual members + UpdateWeight overloads) ---");
-            DeliveryAddress q3Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
-            Shipment q3Shipment = new Shipment("SH-100", "Laptop", 3, 80, q3Address);
-            q3Shipment.PrintShipment();                 // virtual method
-            Console.WriteLine();
-            q3Shipment.UpdateWeight(5);                 // overload 1
-            Console.WriteLine("After UpdateWeight(5)      : " + q3Shipment.Weight + " KG");
-            q3Shipment.UpdateWeight(5, 0.5m);           // overload 2 (5 + 0.5 packing)
-            Console.WriteLine("After UpdateWeight(5, 0.5) : " + q3Shipment.Weight + " KG");
+            //Console.WriteLine("--- Question 3: Shipment (virtual members + UpdateWeight overloads) ---");
+            //DeliveryAddress q3Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            //Shipment q3Shipment = new Shipment("SH-100", "Laptop", 3, 80, q3Address);
+            //q3Shipment.PrintShipment();                 // virtual method
+            //Console.WriteLine();
+            //q3Shipment.UpdateWeight(5);                 // overload 1
+            //Console.WriteLine("After UpdateWeight(5)      : " + q3Shipment.Weight + " KG");
+            //q3Shipment.UpdateWeight(5, 0.5m);           // overload 2 (5 + 0.5 packing)
+            //Console.WriteLine("After UpdateWeight(5, 0.5) : " + q3Shipment.Weight + " KG");
             #endregion
+            #region Question(4)
+            /* Part 02 - Practical - 2. Constructor Chaining
+               Every derived class calls the base Shipment constructor with base(...) instead of
+               repeating its initialization code.
+                 StandardShipment      -> base(...) -> Shipment
+                 ExpressShipment       -> base(...) -> Shipment
+                 InternationalShipment -> base(...) -> Shipment
+            */
+            Console.WriteLine("\n--- Question 4: Constructor Chaining ---");
+            DeliveryAddress q4Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            StandardShipment q4Default = new StandardShipment("STD-DEF");   // chains to Shipment(trackingCode)
+            Console.WriteLine($"Default Standard: {q4Default.Description}, {q4Default.Weight} KG, {q4Default.DeliveryFee} EGP");
+            StandardShipment q4Standard = new StandardShipment("STD-1", "Book", 1, 30, q4Address);
+            ExpressShipment q4Express = new ExpressShipment("EXP-1", "Phone", 2, 60, q4Address, 30);
+            InternationalShipment q4Intl = new InternationalShipment("INT-1", "TV", 8, 120, q4Address, "Germany", 100);
+            Console.WriteLine($"{q4Standard.TrackingCode} / {q4Express.TrackingCode} / {q4Intl.TrackingCode} were all initialized by Shipment's constructor.");
+            #endregion
+
 
         }
     }
