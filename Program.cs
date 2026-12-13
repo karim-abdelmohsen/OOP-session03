@@ -168,11 +168,22 @@
             /* Part 02 - Practical - 8. Sealed Class
                Create CompletedShipment, inheriting from Shipment, and mark the class sealed.
             */
-            Console.WriteLine("\n--- Question 10: Sealed Class ---");
-            CompletedShipment q10Completed = new CompletedShipment("C-1", "Delivered Box", 2, 40, new DeliveryAddress("Cairo", "Tahrir Street", 15));
-            q10Completed.PrintShipment();
+            //Console.WriteLine("\n--- Question 10: Sealed Class ---");
+            //CompletedShipment q10Completed = new CompletedShipment("C-1", "Delivered Box", 2, 40, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            //q10Completed.PrintShipment();
             #endregion
-
+            #region Question(11)
+            /* Part 02 - Practical - 9. Sealed Method
+               In InternationalShipment, add a virtual GenerateCustomsReport().
+               In PriorityInternationalShipment (inherits from InternationalShipment), override it
+               and mark that override sealed.
+            */
+            Console.WriteLine("\n--- Question 11: Sealed Method ---");
+            InternationalShipment q11Normal = new InternationalShipment("I-1", "TV", 8, 120, new DeliveryAddress("Berlin", "Hauptstrasse", 42), "Germany", 100);
+            InternationalShipment q11Priority = new PriorityInternationalShipment("P-1", "TV", 8, 120, new DeliveryAddress("Berlin", "Hauptstrasse", 42), "Germany", 100);
+            q11Normal.GenerateCustomsReport();    
+            q11Priority.GenerateCustomsReport();
+            #endregion
 
 
 
