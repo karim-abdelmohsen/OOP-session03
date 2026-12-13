@@ -160,9 +160,17 @@
                It calls shipment.PrintShipment(); - whichever override matches the object's real
                type runs automatically.
             */
-            Console.WriteLine("\n--- Question 9: DeliveryHelper ---");
-            ExpressShipment q9Express = new ExpressShipment("E-9", "Phone", 2, 60, new DeliveryAddress("Cairo", "Tahrir Street", 15), 30);
-            DeliveryHelper.PrintShipmentDetails(q9Express);   
+            //Console.WriteLine("\n--- Question 9: DeliveryHelper ---");
+            //ExpressShipment q9Express = new ExpressShipment("E-9", "Phone", 2, 60, new DeliveryAddress("Cairo", "Tahrir Street", 15), 30);
+            //DeliveryHelper.PrintShipmentDetails(q9Express);   
+            #endregion
+            #region Question(10)
+            /* Part 02 - Practical - 8. Sealed Class
+               Create CompletedShipment, inheriting from Shipment, and mark the class sealed.
+            */
+            Console.WriteLine("\n--- Question 10: Sealed Class ---");
+            CompletedShipment q10Completed = new CompletedShipment("C-1", "Delivered Box", 2, 40, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            q10Completed.PrintShipment();
             #endregion
 
 
