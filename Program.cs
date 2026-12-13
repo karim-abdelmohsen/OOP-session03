@@ -178,11 +178,104 @@
                In PriorityInternationalShipment (inherits from InternationalShipment), override it
                and mark that override sealed.
             */
-            Console.WriteLine("\n--- Question 11: Sealed Method ---");
-            InternationalShipment q11Normal = new InternationalShipment("I-1", "TV", 8, 120, new DeliveryAddress("Berlin", "Hauptstrasse", 42), "Germany", 100);
-            InternationalShipment q11Priority = new PriorityInternationalShipment("P-1", "TV", 8, 120, new DeliveryAddress("Berlin", "Hauptstrasse", 42), "Germany", 100);
-            q11Normal.GenerateCustomsReport();    
-            q11Priority.GenerateCustomsReport();
+            //Console.WriteLine("\n--- Question 11: Sealed Method ---");
+            //InternationalShipment q11Normal = new InternationalShipment("I-1", "TV", 8, 120, new DeliveryAddress("Berlin", "Hauptstrasse", 42), "Germany", 100);
+            //InternationalShipment q11Priority = new PriorityInternationalShipment("P-1", "TV", 8, 120, new DeliveryAddress("Berlin", "Hauptstrasse", 42), "Germany", 100);
+            //q11Normal.GenerateCustomsReport();    
+            //q11Priority.GenerateCustomsReport();
+            #endregion
+            #region Question(12)
+            /* Part 02 - Practical - 10. Main() Checklist
+               a. Create a Driver.
+               b. Create a DeliveryCenter.
+               c. Assign the Driver to the DeliveryCenter.
+               d. Create one StandardShipment.
+               e. Create one ExpressShipment.
+               f. Create one InternationalShipment.
+               g. Add all shipments to the DeliveryCenter.
+               h. Print all shipments using PrintAllShipments().
+               i. Call DeliveryHelper.PrintShipmentDetails() for each shipment.
+               j. Demonstrate both versions of UpdateWeight().
+               k. Build a Shipment[] holding mixed types and print all of them in a loop.
+               l. Demonstrate the sealed class and sealed method (comments or code).
+            */
+            Console.WriteLine("\n================ Smart Delivery Management System ================\n");
+
+            // a) Create a Driver
+            Driver driver = new Driver(1, "Ahmed Mohamed", "01012345678");
+
+            // b) Create a DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter("Cairo Center");
+
+            // c) Assign the Driver to the DeliveryCenter (aggregation)
+            center.Driver = driver;
+
+            // d) + e) + f) Create the three shipments
+            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, new DeliveryAddress("Alexandria", "Corniche Street", 7), 30);
+            InternationalShipment international = new InternationalShipment("SH003", "Television", 8, 120, new DeliveryAddress("Berlin", "Hauptstrasse", 42), "Germany", 100);
+
+            // g) Add all shipments to the DeliveryCenter
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+
+            // h) Print all shipments using PrintAllShipments()
+            center.PrintAllShipments();
+
+            // i) Call DeliveryHelper.PrintShipmentDetails() for each shipment
+            Console.WriteLine();
+            Console.WriteLine("Printing Using DeliveryHelper...");
+            Console.WriteLine();
+            Shipment[] helperList = { standard, express, international };
+            foreach (Shipment item in helperList)
+            {
+                DeliveryHelper.PrintShipmentDetails(item);
+                Console.WriteLine();
+                Console.WriteLine($"{item.ShipmentType} Printed Successfully.");
+                Console.WriteLine();
+            }
+            Console.WriteLine(new string('=', 42));
+
+            // j) Demonstrate both versions of UpdateWeight()
+            Console.WriteLine();
+            Console.WriteLine("Updating Weight...");
+            Console.WriteLine();
+            Console.WriteLine($"Original Weight : {standard.Weight} KG");
+            standard.UpdateWeight(5);
+            Console.WriteLine();
+            Console.WriteLine($"Updated Weight : {standard.Weight} KG");
+            standard.UpdateWeight(5, 0.5m);
+            Console.WriteLine();
+            Console.WriteLine($"Updated Weight After Packing : {standard.Weight} KG");
+            Console.WriteLine();
+            Console.WriteLine(new string('=', 42));
+
+            // k) Shipment[] holding mixed types, printed in a loop (dynamic binding)
+            Console.WriteLine();
+            Console.WriteLine("Printing Using Shipment[]...");
+            Console.WriteLine();
+            Shipment[] mixedShipments = { standard, express, international };
+            foreach (Shipment item in mixedShipments)
+            {
+                item.PrintShipment();
+                Console.WriteLine();
+            }
+            Console.WriteLine(new string('=', 42));
+
+            // l) Sealed class and sealed method
+            Console.WriteLine();
+            Console.WriteLine("Sealed Class & Sealed Method...");
+            Console.WriteLine();
+            // Sealed class: CompletedShipment can not be inherited (class X : CompletedShipment {} -> CS0509).
+            CompletedShipment completed = new CompletedShipment("SH004", "Delivered Box", 2, 40, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            completed.PrintShipment();
+            Console.WriteLine();
+            // Sealed method: PriorityInternationalShipment.GenerateCustomsReport() can not be overridden again (CS0239).
+            PriorityInternationalShipment priority = new PriorityInternationalShipment("SH005", "Television", 8, 120, new DeliveryAddress("Berlin", "Hauptstrasse", 42), "Germany", 100);
+            priority.GenerateCustomsReport();
+            Console.WriteLine();
+            Console.WriteLine(new string('=', 42));
             #endregion
 
 
