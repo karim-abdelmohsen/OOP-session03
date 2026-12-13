@@ -75,14 +75,29 @@
                  ExpressShipment       -> base(...) -> Shipment
                  InternationalShipment -> base(...) -> Shipment
             */
-            Console.WriteLine("\n--- Question 4: Constructor Chaining ---");
-            DeliveryAddress q4Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
-            StandardShipment q4Default = new StandardShipment("STD-DEF");   // chains to Shipment(trackingCode)
-            Console.WriteLine($"Default Standard: {q4Default.Description}, {q4Default.Weight} KG, {q4Default.DeliveryFee} EGP");
-            StandardShipment q4Standard = new StandardShipment("STD-1", "Book", 1, 30, q4Address);
-            ExpressShipment q4Express = new ExpressShipment("EXP-1", "Phone", 2, 60, q4Address, 30);
-            InternationalShipment q4Intl = new InternationalShipment("INT-1", "TV", 8, 120, q4Address, "Germany", 100);
-            Console.WriteLine($"{q4Standard.TrackingCode} / {q4Express.TrackingCode} / {q4Intl.TrackingCode} were all initialized by Shipment's constructor.");
+            //Console.WriteLine("\n--- Question 4: Constructor Chaining ---");
+            //DeliveryAddress q4Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            //StandardShipment q4Default = new StandardShipment("STD-DEF");   // chains to Shipment(trackingCode)
+            //Console.WriteLine($"Default Standard: {q4Default.Description}, {q4Default.Weight} KG, {q4Default.DeliveryFee} EGP");
+            //StandardShipment q4Standard = new StandardShipment("STD-1", "Book", 1, 30, q4Address);
+            //ExpressShipment q4Express = new ExpressShipment("EXP-1", "Phone", 2, 60, q4Address, 30);
+            //InternationalShipment q4Intl = new InternationalShipment("INT-1", "TV", 8, 120, q4Address, "Germany", 100);
+            //Console.WriteLine($"{q4Standard.TrackingCode} / {q4Express.TrackingCode} / {q4Intl.TrackingCode} were all initialized by Shipment's constructor.");
+            #endregion
+            #region Question(5)
+            /* Part 02 - Practical - 3. Override EstimatedCost
+               StandardShipment      : uses the inherited calculation, unmodified
+               ExpressShipment       : DeliveryFee + (Weight x 5) + ExtraFee
+               InternationalShipment : DeliveryFee + (Weight x 5) + CustomsFee
+            */
+            Console.WriteLine("\n--- Question 5: Override EstimatedCost ---");
+            DeliveryAddress q5Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            StandardShipment q5Standard = new StandardShipment("SH001", "Laptop", 3, 80, q5Address);
+            ExpressShipment q5Express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, q5Address, 30);
+            InternationalShipment q5Intl = new InternationalShipment("SH003", "Television", 8, 120, q5Address, "Germany", 100);
+            Console.WriteLine("Standard      : " + q5Standard.EstimatedCost + " EGP");   // 80 + 3x5 = 95
+            Console.WriteLine("Express       : " + q5Express.EstimatedCost + " EGP");    // 60 + 2x5 + 30 = 100
+            Console.WriteLine("International : " + q5Intl.EstimatedCost + " EGP");       // 120 + 8x5 + 100 = 260
             #endregion
 
 
