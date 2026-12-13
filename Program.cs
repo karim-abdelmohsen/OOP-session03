@@ -1,4 +1,4 @@
-﻿namespace OOP_session03
+﻿namespace SmartDeliverySystem
 {
     internal class Program
     {
@@ -35,20 +35,39 @@
                c) Can a sealed method be overridden? Why?
             */
 
-            a) A sealed class can NOT be inherited.It is used when the class is complete/final
-               and we do not want anyone to extend or change its behavior(design safety, security;
-               it can also help the compiler optimize). Example: CompletedShipment.
+            //a) A sealed class can NOT be inherited.It is used when the class is complete/final
+            //   and we do not want anyone to extend or change its behavior(design safety, security;
+            //   it can also help the compiler optimize). Example: CompletedShipment.
 
-            b) - A sealed class: the whole class is closed for inheritance(no child classes at all).
-               - A sealed method: it is an override method marked sealed. The class itself can still
-                  be inherited, but classes below it can not override THAT method again.
-                  The other members of the class can still be overridden.
+            //b) - A sealed class: the whole class is closed for inheritance(no child classes at all).
+            //   - A sealed method: it is an override method marked sealed. The class itself can still
+            //      be inherited, but classes below it can not override THAT method again.
+            //      The other members of the class can still be overridden.
 
-             c) No.A sealed method can not be overridden, because "sealed" means "this is the final
-                implementation" - the compiler gives an error (CS0239) if a child tries to override it.
-                Note: sealed can only be applied to a method that already overrides a virtual method.
+            // c) No.A sealed method can not be overridden, because "sealed" means "this is the final
+            //    implementation" - the compiler gives an error (CS0239) if a child tries to override it.
+            //    Note: sealed can only be applied to a method that already overrides a virtual method.
+            #endregion
+            #region Question(3)
+            /* Part 02 - Practical - 1. Update the Shipment Class
+               Keep every member from Assignment 02, then make two members polymorphic:
+                 - EstimatedCost -> a virtual property so each derived class can calculate its own cost.
+                 - PrintShipment() -> a virtual method. Every child class will override it.
+               Method Overloading - add two versions of the weight-update method:
+                 1) Updates the shipment weight.
+                 2) Updates the shipment weight after adding the extra packing weight.
+            */
+            Console.WriteLine("--- Question 3: Shipment (virtual members + UpdateWeight overloads) ---");
+            DeliveryAddress q3Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            Shipment q3Shipment = new Shipment("SH-100", "Laptop", 3, 80, q3Address);
+            q3Shipment.PrintShipment();                 // virtual method
+            Console.WriteLine();
+            q3Shipment.UpdateWeight(5);                 // overload 1
+            Console.WriteLine("After UpdateWeight(5)      : " + q3Shipment.Weight + " KG");
+            q3Shipment.UpdateWeight(5, 0.5m);           // overload 2 (5 + 0.5 packing)
+            Console.WriteLine("After UpdateWeight(5, 0.5) : " + q3Shipment.Weight + " KG");
             #endregion
 
         }
-}
+    }
 }
