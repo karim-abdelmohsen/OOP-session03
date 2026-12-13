@@ -90,15 +90,38 @@
                ExpressShipment       : DeliveryFee + (Weight x 5) + ExtraFee
                InternationalShipment : DeliveryFee + (Weight x 5) + CustomsFee
             */
-            Console.WriteLine("\n--- Question 5: Override EstimatedCost ---");
-            DeliveryAddress q5Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
-            StandardShipment q5Standard = new StandardShipment("SH001", "Laptop", 3, 80, q5Address);
-            ExpressShipment q5Express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, q5Address, 30);
-            InternationalShipment q5Intl = new InternationalShipment("SH003", "Television", 8, 120, q5Address, "Germany", 100);
-            Console.WriteLine("Standard      : " + q5Standard.EstimatedCost + " EGP");   // 80 + 3x5 = 95
-            Console.WriteLine("Express       : " + q5Express.EstimatedCost + " EGP");    // 60 + 2x5 + 30 = 100
-            Console.WriteLine("International : " + q5Intl.EstimatedCost + " EGP");       // 120 + 8x5 + 100 = 260
+            //Console.WriteLine("\n--- Question 5: Override EstimatedCost ---");
+            //DeliveryAddress q5Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            //StandardShipment q5Standard = new StandardShipment("SH001", "Laptop", 3, 80, q5Address);
+            //ExpressShipment q5Express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, q5Address, 30);
+            //InternationalShipment q5Intl = new InternationalShipment("SH003", "Television", 8, 120, q5Address, "Germany", 100);
+            //Console.WriteLine("Standard      : " + q5Standard.EstimatedCost + " EGP");   // 80 + 3x5 = 95
+            //Console.WriteLine("Express       : " + q5Express.EstimatedCost + " EGP");    // 60 + 2x5 + 30 = 100
+            //Console.WriteLine("International : " + q5Intl.EstimatedCost + " EGP");       // 120 + 8x5 + 100 = 260
             #endregion
+             #region Question(6)
+        /* Part 02 - Practical - 4. Override PrintShipment()
+           Every derived class overrides PrintShipment(). Base fields are inherited;
+           each row below is additional to the base set.
+             Field                                      Standard  Express  International
+             Tracking / Description / Weight / Fee         yes      yes       yes
+             Estimated Cost                                yes      yes       yes
+             Extra Fee                                      -       yes        -
+             Destination Country                            -        -        yes
+             Customs Fee                                    -        -        yes
+        */
+        Console.WriteLine("\n--- Question 6: Override PrintShipment() ---");
+        DeliveryAddress q6Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        StandardShipment q6Standard = new StandardShipment("SH001", "Laptop", 3, 80, q6Address);
+        ExpressShipment q6Express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, q6Address, 30);
+        InternationalShipment q6Intl = new InternationalShipment("SH003", "Television", 8, 120, q6Address, "Germany", 100);
+        q6Standard.PrintShipment();
+        Console.WriteLine();
+        q6Express.PrintShipment();
+        Console.WriteLine();
+        q6Intl.PrintShipment();
+        #endregion
+
 
 
         }
