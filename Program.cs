@@ -131,13 +131,30 @@
             Driver q7Driver = new Driver(1, "Ahmed Mohamed", "01012345678");
             DeliveryCenter? q7Center = new DeliveryCenter("Aggregation Center");
             q7Center.Driver = q7Driver;
-            q7Center = null;  .
+            q7Center = null;  
             Console.WriteLine("Center removed, but the driver still exists: " + q7Driver.FullName);  
             DeliveryAddress q7Address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
             Shipment q7Shipment = new Shipment("SH-777", "Box", 2, 40, q7Address);
             q7Address.City = "Giza"; 
             Console.WriteLine("Shipment's own address: " + q7Shipment.Destination.GetFullAddress());
             #endregion
+            #region Question(8)
+            /* Part 02 - Practical - 6. Update DeliveryCenter
+               Keep: the Shipment array, AddShipment(), RemoveShipment(), and both indexers.
+               Modify PrintAllShipments() to loop through the array and simply call
+               shipment.PrintShipment(); - no manual type-checking. That single call resolving to a
+               different method per object is dynamic binding.
+            */
+            Console.WriteLine("\n--- Question 8: DeliveryCenter.PrintAllShipments() ---");
+            DeliveryCenter q8Center = new DeliveryCenter("Demo Center");
+            q8Center.Driver = new Driver(2, "Omar Ali", "01111111111");
+            q8Center.AddShipment(new StandardShipment("S-1", "Book", 1, 30, new DeliveryAddress("Cairo", "Tahrir Street", 15)));
+            q8Center.AddShipment(new ExpressShipment("E-1", "Phone", 2, 60, new DeliveryAddress("Cairo", "Tahrir Street", 15), 30));
+            Console.WriteLine("Search 'E-1' => " + q8Center["E-1"]?.Description);
+            Console.WriteLine("Remove 'XXX' => " + q8Center.RemoveShipment("XXX"));
+            q8Center.PrintAllShipments();
+            #endregion
+
 
 
         }
