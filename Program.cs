@@ -145,15 +145,26 @@
                shipment.PrintShipment(); - no manual type-checking. That single call resolving to a
                different method per object is dynamic binding.
             */
-            Console.WriteLine("\n--- Question 8: DeliveryCenter.PrintAllShipments() ---");
-            DeliveryCenter q8Center = new DeliveryCenter("Demo Center");
-            q8Center.Driver = new Driver(2, "Omar Ali", "01111111111");
-            q8Center.AddShipment(new StandardShipment("S-1", "Book", 1, 30, new DeliveryAddress("Cairo", "Tahrir Street", 15)));
-            q8Center.AddShipment(new ExpressShipment("E-1", "Phone", 2, 60, new DeliveryAddress("Cairo", "Tahrir Street", 15), 30));
-            Console.WriteLine("Search 'E-1' => " + q8Center["E-1"]?.Description);
-            Console.WriteLine("Remove 'XXX' => " + q8Center.RemoveShipment("XXX"));
-            q8Center.PrintAllShipments();
+            //Console.WriteLine("\n--- Question 8: DeliveryCenter.PrintAllShipments() ---");
+            //DeliveryCenter q8Center = new DeliveryCenter("Demo Center");
+            //q8Center.Driver = new Driver(2, "Omar Ali", "01111111111");
+            //q8Center.AddShipment(new StandardShipment("S-1", "Book", 1, 30, new DeliveryAddress("Cairo", "Tahrir Street", 15)));
+            //q8Center.AddShipment(new ExpressShipment("E-1", "Phone", 2, 60, new DeliveryAddress("Cairo", "Tahrir Street", 15), 30));
+            //Console.WriteLine("Search 'E-1' => " + q8Center["E-1"]?.Description);
+            //Console.WriteLine("Remove 'XXX' => " + q8Center.RemoveShipment("XXX"));
+            //q8Center.PrintAllShipments();
             #endregion
+            #region Question(9)
+            /* Part 02 - Practical - 7. Create DeliveryHelper
+               A static class with one method: void PrintShipmentDetails(Shipment shipment).
+               It calls shipment.PrintShipment(); - whichever override matches the object's real
+               type runs automatically.
+            */
+            Console.WriteLine("\n--- Question 9: DeliveryHelper ---");
+            ExpressShipment q9Express = new ExpressShipment("E-9", "Phone", 2, 60, new DeliveryAddress("Cairo", "Tahrir Street", 15), 30);
+            DeliveryHelper.PrintShipmentDetails(q9Express);   
+            #endregion
+
 
 
 
